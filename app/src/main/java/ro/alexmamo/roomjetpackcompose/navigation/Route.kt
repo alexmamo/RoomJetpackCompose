@@ -1,20 +1,55 @@
 package ro.alexmamo.roomjetpackcompose.navigation
 
 import kotlinx.serialization.Serializable
-import ro.alexmamo.roomjetpackcompose.domain.model.Book
+
 
 @Serializable
-object BookListScreen
+object TodoListScreen
 
 @Serializable
-data class BookDetails(
-    val id: Int,
-    val title: String,
-    val author: String
-)
+object LoginScreen
 
-fun BookDetails.toBook() = Book(
-    id = this.id,
-    title = this.title,
-    author = this.author
-)
+@Serializable
+object CreateUserScreen
+
+@Serializable
+object HomeScreen
+
+@Serializable
+object NotificationScreen
+
+@Serializable
+object UserScreen
+
+@Serializable
+object ForgotPasswordScreen
+
+@Serializable
+object SecurityPinScreen
+
+@Serializable
+object NewPasswordScreen
+
+@Serializable
+object PasswordChangedScreen
+
+@Serializable
+object LaunchAScreen
+
+@Serializable
+object LaunchBScreen
+
+@Serializable
+object OnboardingScreen
+
+@Serializable
+object AccountBalanceScreen
+
+@Serializable
+object TransactionScreen
+
+@Serializable
+object ProfileScreen
+
+@Serializable
+object CategoriesScreen

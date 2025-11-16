@@ -9,9 +9,11 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
 const val TAG = "AppTag"
-const val BOOK_TABLE = "book_table"
-const val AUTHOR_FIELD = "author"
-const val TITLE_FIELD = "title"
+
+//const val TAG = "AppTag"
+const val USER_TABLE = "user_table"
+const val USERNAME_FIELD = "username"
+const val EMAIL_FIELD = "email"
 
 fun logMessage(
     message: String

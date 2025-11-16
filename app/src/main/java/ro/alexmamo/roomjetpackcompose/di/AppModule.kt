@@ -8,33 +8,34 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import ro.alexmamo.roomjetpackcompose.R
-import ro.alexmamo.roomjetpackcompose.data.dao.BookDao
-import ro.alexmamo.roomjetpackcompose.data.network.BookDb
-import ro.alexmamo.roomjetpackcompose.data.repository.BookRepositoryImpl
-import ro.alexmamo.roomjetpackcompose.domain.repository.BookRepository
+import ro.alexmamo.roomjetpackcompose.data.dao.UserDao
+import ro.alexmamo.roomjetpackcompose.data.network.UserDb
+import ro.alexmamo.roomjetpackcompose.data.repository.UserRepositoryImpl
+import ro.alexmamo.roomjetpackcompose.domain.repository.UserRepository
 
 @Module
 @InstallIn(SingletonComponent::class)
 class AppModule {
     @Provides
-    fun provideBookDb(
+    fun provideUserDb(
         @ApplicationContext
         context: Context
     ) = Room.databaseBuilder(
         context,
-        BookDb::class.java,
+        UserDb::class.java,
         context.resources.getString(R.string.db_name)
-    ).build()
+    ).fallbackToDestructiveMigration().build()
+
 
     @Provides
-    fun provideBookDao(
-        bookDb: BookDb
-    ) = bookDb.bookDao
+    fun provideUserDao(
+        userDb: UserDb
+    ) = userDb.userDao
 
     @Provides
-    fun provideBookRepository(
-        bookDao: BookDao
-    ): BookRepository = BookRepositoryImpl(
-        bookDao = bookDao
+    fun provideUserRepository(
+        userDao: UserDao
+    ): UserRepository = UserRepositoryImpl(
+        userDao = userDao
     )
 }
