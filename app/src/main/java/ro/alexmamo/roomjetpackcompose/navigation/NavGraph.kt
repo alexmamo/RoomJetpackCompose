@@ -5,9 +5,17 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
-import ro.alexmamo.roomjetpackcompose.domain.model.toBookDetails
-import ro.alexmamo.roomjetpackcompose.presentation.book_list.BookListScreen
-import ro.alexmamo.roomjetpackcompose.presentation.book_details.BookDetailsScreen
+import ro.alexmamo.roomjetpackcompose.domain.model.toTodoDetails
+import ro.alexmamo.roomjetpackcompose.presentation.create_user.CreateUserScreen
+import ro.alexmamo.roomjetpackcompose.presentation.create_user.CreateUserViewModel
+import ro.alexmamo.roomjetpackcompose.presentation.home.HomeScreen
+import ro.alexmamo.roomjetpackcompose.presentation.home.WalletViewModel
+import ro.alexmamo.roomjetpackcompose.presentation.login.LoginScreen
+import ro.alexmamo.roomjetpackcompose.presentation.login.LoginViewModel
+import ro.alexmamo.roomjetpackcompose.presentation.profile.ProfileScreen
+import ro.alexmamo.roomjetpackcompose.presentation.profile.UserViewModel
+import ro.alexmamo.roomjetpackcompose.presentation.todo_details.TodoDetailsScreen
+import ro.alexmamo.roomjetpackcompose.presentation.todo_list.TodoListScreen
 
 @Composable
 fun NavGraph(
@@ -15,21 +23,44 @@ fun NavGraph(
 ) {
     NavHost(
         navController = navController,
-        startDestination = BookListScreen
+        startDestination = HomeScreen
     ) {
-        composable<BookListScreen> {
-            BookListScreen(
-                navigateToBookDetailsScreen = { book ->
-                    val bookDetails = book.toBookDetails()
-                    navController.navigate(bookDetails)
+
+        val loginViewModel = LoginViewModel()
+        val userViewModel = UserViewModel()
+        val createUserViewModel = CreateUserViewModel()
+        val walletViewModel = WalletViewModel()
+
+        composable<TodoListScreen> {
+            TodoListScreen(
+                navigateToTodoDetailsScreen = { todo ->
+                    val todoDetails = todo.toTodoDetails()
+                    navController.navigate(todoDetails)
                 }
             )
         }
-        composable<BookDetails> { entry ->
-            val bookDetails = entry.toRoute<BookDetails>()
-            val book = bookDetails.toBook()
-            BookDetailsScreen(
-                book = book,
+        composable<UserScreen> {
+            ProfileScreen(userViewModel)
+        }
+        composable<HomeScreen> {
+            HomeScreen(walletViewModel)
+        }
+        composable<LoginScreen> {
+            LoginScreen(loginViewModel, onLoginSuccess = { token ->
+                navController.navigate(UserScreen)
+            })
+        }
+
+        composable<CreateUserScreen> {
+            CreateUserScreen(createUserViewModel, onCreateUserSuccess = { user ->
+                navController.navigate(UserScreen)
+            })
+        }
+        composable<TodoDetails> { entry ->
+            val todoDetails = entry.toRoute<TodoDetails>()
+            val todo = todoDetails.toTodo()
+            TodoDetailsScreen (
+                todo = todo,
                 navigateBack = navController::navigateUp
             )
         }

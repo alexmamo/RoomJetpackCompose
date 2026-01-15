@@ -46,11 +46,21 @@ dependencies {
     implementation(libs.hilt.navigation.compose)
     //Hilt
     implementation(libs.hilt)
+    implementation(libs.material3)
+    implementation(libs.foundation)
+    implementation(libs.ui)
+    implementation(libs.lifecycle.viewmodel.ktx)
+    implementation(libs.runtime)
     ksp(libs.hilt.compiler)
     //Room
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)
     ksp(libs.room.compiler)
+    //Coil
+    implementation(libs.coil.compose)
+    // Retrofit
+    implementation(libs.retrofit)
+    implementation(libs.converter.gson)
     //Serialization
     implementation(libs.serialization)
     //Tests
